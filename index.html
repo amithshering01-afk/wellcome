@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Team</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ffe0ec,#dff6ff);
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+    color:#ff4d6d;
+    animation:fly 2s ease;
+}
+
+@keyframes fly{
+    0%{transform:translateY(-150px);opacity:0;}
+    100%{transform:translateY(0);opacity:1;}
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:30px;
+}
+
+.card{
+    width:200px;
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:4px solid #ffb3c1;
+}
+
+.name{
+    margin-top:10px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Welcome Back Team 🎉</h1>
+
+<div class="container">
+
+<div class="card" onclick="openPage(0)">
+    <img src="staff1.jpg">
+    <div class="name">Jamyang Lhamo</div>
+</div>
+
+<div class="card" onclick="openPage(1)">
+    <img src="staff2.jpg">
+    <div class="name">Sagar Gurung</div>
+</div>
+
+<div class="card" onclick="openPage(2)">
+    <img src="staff3.jpg">
+    <div class="name">Ugyen Tshomo</div>
+</div>
+
+</div>
+
+<script>
+function openPage(id){
+    window.location.href = "staff.html?id=" + id;
+}
+</script>
+
+</body>
+</html>

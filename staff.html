@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Back</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ffe0ec,#dff6ff);
+    text-align:center;
+    overflow:hidden;
+}
+
+.card{
+    max-width:500px;
+    margin:50px auto;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation:pop 1s ease;
+}
+
+@keyframes pop{
+    0%{transform:scale(0.5);opacity:0;}
+    100%{transform:scale(1);opacity:1;}
+}
+
+h1{
+    color:#ff4d6d;
+    animation:fly 2s ease;
+}
+
+@keyframes fly{
+    0%{transform:translateY(-150px);opacity:0;}
+    100%{transform:translateY(0);opacity:1;}
+}
+
+img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:4px solid #ffb3c1;
+}
+
+button{
+    margin-top:10px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+}
+
+/* BALLOONS */
+.balloon{
+    position:fixed;
+    bottom:-100px;
+    width:25px;
+    height:35px;
+    border-radius:50%;
+    animation:rise 10s infinite;
+}
+
+@keyframes rise{
+    100%{transform:translateY(-120vh);}
+}
+
+/* CONFETTI */
+.confetti{
+    position:fixed;
+    width:6px;
+    height:6px;
+    top:-10px;
+    animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+    100%{transform:translateY(120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="title">🎉 Welcome Back 🎉</h1>
+    <img id="img">
+    <p id="msg"></p>
+    <button onclick="goBack()">⬅ Back</button>
+</div>
+
+<!-- BALLOONS -->
+<div class="balloon" style="left:10%;background:red;"></div>
+<div class="balloon" style="left:50%;background:yellow;"></div>
+<div class="balloon" style="left:80%;background:green;"></div>
+
+<script src="staff.js"></script>
+
+<script>
+let id = new URLSearchParams(window.location.search).get("id");
+
+document.getElementById("title").innerText =
+"🎉 Welcome Back " + staff[id].name + " 🎉";
+
+document.getElementById("img").src = staff[id].img;
+document.getElementById("msg").innerText = staff[id].msg;
+
+function goBack(){
+    window.location.href = "index.html";
+}
+
+/* CONFETTI */
+for(let i=0;i<50;i++){
+    let d=document.createElement("div");
+    d.className="confetti";
+    d.style.left=Math.random()*100+"vw";
+    d.style.background=["red","blue","yellow","green"][Math.floor(Math.random()*4)];
+    d.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(d);
+}
+</script>
+
+</body>
+</html>
